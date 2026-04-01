@@ -1,0 +1,55 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "rag-eval-pipeline"
+version = "0.1.0"
+description = "RAG retrieval-evaluation pipeline: chunking x retrieval benchmarking over PDFs."
+requires-python = ">=3.11"
+dependencies = [
+    "numpy==2.4.6",
+    "pandas==3.0.3",
+    "faiss-cpu==1.14.2",
+    "sentence-transformers==5.5.1",
+    "rank-bm25==0.2.2",
+    "openai==2.41.1",
+    "instructor>=1.9",
+    "pydantic>=2.7",
+    "nltk>=3.9",
+    "rich>=13.7",
+    "python-dotenv==1.2.2",
+    "pymupdf==1.27.2.3",
+    "pdfplumber==0.11.9",
+    "tqdm==4.68.1",
+    "torch==2.12.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8",
+    "ruff>=0.6",
+]
+# Alternative embedding provider switching (checklist: "LiteLLM or OpenAI").
+litellm = ["litellm>=1.40"]
+# Optional cloud vector store alternative to FAISS.
+turbopuffer = ["turbopuffer>=0.1"]
+
+[tool.setuptools]
+packages = ["Ingestion", "Retrieval", "Eval", "Generate"]
+
+[tool.pytest.ini_options]
+pythonpath = [".", "Ingestion", "Retrieval", "Eval", "Generate"]
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 140
+
+[tool.ruff.lint]
+# E402: notebook-style modules set sys.path / env vars before importing.
+ignore = ["E402"]
+
+[tool.ruff.lint.per-file-ignores]
+# Notebook idioms: debug one-liners (import sys; print(...)) and cross-cell
+# re-imports (each cell re-imports json/os) are intentional, not bugs.
+"*.ipynb" = ["E702", "F811"]

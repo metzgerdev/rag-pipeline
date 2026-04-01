@@ -1,0 +1,33 @@
+# Persisted FAISS indexes (binary index + copied chunks) — rebuilt from cache/source
+index_*/
+
+# Cached parsed chunks (stable chunk_ids across kernel restarts)
+chunks_*.json
+
+# Generated synthetic QA eval set
+synthetic_qa.json
+
+# Extracted PDF text artifacts
+chunks.json
+
+# Secrets
+.env
+
+# macOS / Python caches
+.DS_Store
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+.pytest_cache/
+
+# Packaging / build artifacts
+*.egg-info/
+build/
+dist/
+
+# Large data artifacts (kept locally; downloaded/rebuilt as needed)
+pdf_kaggle.zip
+pdf_kaggle/
+
+# Reference notebook (kept locally, not part of the deliverable)
+Advanced_RAG_Multi_Modal_Retrieval_Augmented_Generation_Answer.ipynb
